@@ -719,6 +719,11 @@
   
 </style>
 <!-- AN_CLOUD_HEAD_END -->
+<style id="an-lab-style">
+header{height:auto;min-height:48px;flex-wrap:wrap;gap:5px;padding-top:5px;padding-bottom:5px}header nav{flex-wrap:wrap;height:auto;gap:4px}.nav-btn{white-space:nowrap}.an-new{font-size:13px;color:var(--ng-text);background:var(--ng-bg)}.an-new [hidden]{display:none!important}.an-docside{width:245px;flex:none;background:var(--ng-dark);color:#fff;padding:24px 16px;overflow:auto}.an-docside h2{font-size:19px;margin:8px 0}.an-docside p{color:#cbd5e1;margin:0 0 18px;line-height:1.5}.an-docside button{display:block;text-align:left;width:100%;border:0;border-radius:4px;color:#e2e8f0;background:transparent;padding:11px 10px;cursor:pointer;margin:3px 0}.an-docside button.active,.an-docside button:hover{background:var(--ng-accent);color:white}.an-work{flex:1;min-width:0;overflow:auto;padding:24px;line-height:1.6}.an-wide{max-width:1440px;margin:0 auto}.an-hero{background:var(--ng-dark);color:#fff;border-left:4px solid var(--ng-accent);border-radius:6px;padding:22px 26px;margin-bottom:16px}.an-hero h1{font-size:25px;margin:5px 0}.an-hero p{max-width:85ch;color:#e2e8f0;margin:4px 0}.an-eyebrow{font-size:10px;letter-spacing:1.5px;font-weight:700;color:#d8dce2}.an-panel{background:var(--ng-surface,var(--ng-card,#fff));border:1px solid var(--ng-border);border-radius:6px;padding:18px 20px;margin:14px 0;min-width:0}.an-panel h2{font-size:16px;margin:0 0 8px}.an-panel h3{font-size:14px;margin:12px 0 6px}.an-panel p{margin:7px 0 13px;max-width:110ch}.an-panel article{max-width:95ch}.an-strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin:12px 0}.an-strip>div{background:var(--ng-surface,var(--ng-card,#fff));border:1px solid var(--ng-border);border-radius:5px;padding:12px 15px}.an-strip strong{font-size:24px;display:block;line-height:1.2}.an-strip span{font-size:11px;color:var(--ng-muted)}.an-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}.an-full{grid-column:1/-1}.an-new label{display:block;font-size:12px;font-weight:600}.an-new input,.an-new select,.an-new textarea{font:inherit;color:var(--ng-text);background:var(--ng-surface,var(--ng-card,#fff));border:1px solid var(--ng-border);border-radius:5px;padding:8px;max-width:100%;min-width:0}.an-new label input,.an-new label textarea,.an-new label select,#an-docinput{display:block;width:100%;margin-top:4px}.an-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}.an-new button:disabled{opacity:.45;cursor:not-allowed}.an-status{white-space:pre-wrap;color:var(--ng-muted);font-size:12px}.an-tablewrap{overflow:auto;max-height:550px}.an-table{width:100%;border-collapse:collapse;table-layout:auto;font-size:12px}.an-table th,.an-table td{text-align:left;padding:10px;vertical-align:top;border-bottom:1px solid var(--ng-border);white-space:normal}.an-table th{background:var(--ng-surface-2,var(--ng-bg));color:var(--ng-text)}.an-table td:first-child{min-width:200px;max-width:460px}.an-table td select{max-width:220px;width:100%}.an-table .an-source{display:block;cursor:pointer;text-align:left;border:0;background:none;color:var(--ng-text);font-weight:650;padding:0;white-space:normal}.an-table small{display:block;color:var(--ng-muted);margin-top:5px}.an-new pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;overflow:auto;font-size:11px}.an-new summary{cursor:pointer}.an-docpara{white-space:pre-wrap;line-height:1.8}.an-queueitem{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--ng-border);padding:10px 0}.an-queueitem small{color:var(--ng-muted)}@media(max-width:750px){.an-new.active{display:block;overflow:auto}.an-docside{width:100%;padding:14px}.an-docside #an-docnav{display:flex;flex-wrap:wrap;gap:4px}.an-docside button{width:auto;padding:7px}.an-work{padding:12px;overflow:visible}.an-hero{padding:16px}.an-hero h1{font-size:21px}.an-fields{grid-template-columns:1fr}.an-panel{padding:12px}.project-badge{display:none}}
+</style>
+
+<style>.an-worktabs{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px;margin-bottom:16px;border:1px solid var(--ng-border);background:var(--ng-surface);border-radius:8px}.an-worktabs small{display:block;color:var(--ng-muted);margin-top:4px}.an-worktabs .an-actions{margin:0;flex-wrap:wrap}</style>
 </head>
 <body>
 
@@ -728,11 +733,13 @@
     <div class="project-badge">História Digital · Neomedievalismo</div>
   </div>
   <nav>
-    <button class="nav-btn active" onclick="switchView('data', this)">Data</button>
+    <button class="nav-btn active" data-an-data onclick="switchView('data', this)">Data</button>
     <button class="nav-btn" onclick="switchView('analysis', this)">Analysis</button>
     <button class="nav-btn" id="nav-cooc-btn" onclick="switchView('cooc', this); setTimeout(initCoocView, 40);">Co-ocorrências</button>
     <button class="nav-btn" onclick="switchView('model', this)">Model</button>
     <button class="nav-btn" onclick="switchView('public', this)">Public UI</button>
+    <button class="nav-btn" id="an-nav-docs" onclick="switchView('docs', this)">Documentação</button>
+    <button class="nav-btn" id="an-nav-lab" onclick="switchView('lab', this)">Laboratório e Curadoria</button>
     <button class="nav-btn" onclick="switchView('management', this)">Management</button>
     
     <!-- AN_SWITCHER_START -->
@@ -750,6 +757,16 @@
 </header>
 
 <main>
+<section id="view-docs" class="view an-new">
+  <aside class="an-docside"><div class="an-eyebrow">ACERVO NEOMEDIEVAL</div><h2>Documentação</h2><p>Fundamentos e protocolo de pesquisa</p><div id="an-docnav"></div></aside>
+  <div class="an-work"><div class="an-hero"><div class="an-eyebrow">HISTÓRIA DIGITAL · NEOMEDIEVALISMO</div><h1 id="an-doctitle">Sobre o projeto</h1><p id="an-docdesc"></p></div><div class="an-strip"><div><strong>1.753</strong><span>fontes no corpus inicial</span></div><div><strong>4</strong><span>plataformas digitais</span></div><div><strong>7</strong><span>categorias temáticas</span></div></div><article class="an-panel" id="an-docbody"></article><div class="an-panel" id="an-docedit" hidden><h3>Editar seção</h3><p>Texto público. Não inclua informações restritas ou dados pessoais desnecessários.</p><textarea id="an-docinput" rows="12" aria-label="Texto da seção"></textarea><div class="an-actions"><button class="btn-primary" onclick="AN.saveDoc()">Salvar documentação na nuvem</button><button class="btn-secondary" onclick="AN.cancelDoc()">Cancelar</button></div></div><div class="an-actions"><button class="btn-secondary" id="an-docbutton" hidden onclick="AN.editDoc()">Editar esta seção</button><button class="btn-secondary" onclick="AN.reloadDocs()">Atualizar documentação</button><button class="btn-secondary" onclick="AN.exportDocs()">Exportar documentação (.txt)</button></div><p class="an-status" id="an-docstatus" role="status"></p></div>
+</section>
+<section id="view-lab" class="view an-new"><div class="an-work an-wide"><div class="an-worktabs" aria-label="Ambiente de revisão"><div><strong>Laboratório e Curadoria</strong><small>Coleta, tratamento e revisão conforme os protocolos de pesquisa</small></div><div class="an-actions"><button class="btn-primary" onclick="switchView('lab', document.getElementById('an-nav-lab'))" aria-current="page">Laboratório</button><button class="btn-secondary" onclick="switchView('curadoria', document.getElementById('an-nav-lab')); AN.refresh()" >Curadoria</button><button class="btn-secondary" onclick="switchView('docs', document.getElementById('an-nav-docs'))">Consultar documentação</button></div></div><div class="an-hero"><div class="an-eyebrow">INFRAESTRUTURA DE PESQUISA</div><h1>Laboratório de dados</h1><p>Importação, normalização, controle de qualidade e submissão de novas fontes. Os lotes não entram automaticamente no acervo público.</p></div>
+<div class="an-panel"><h2>01 · Identificação da coleta</h2><div class="an-fields"><label>Responsável ou código da equipe<input id="an-resp" maxlength="120" placeholder="Ex.: Equipe A"></label><label>Data da coleta<input id="an-date" type="date"></label><label>Plataforma<select id="an-platform"><option value="">Detectar por registro</option><option>X</option><option>TikTok</option><option>YouTube</option><option>Instagram</option></select></label><label>Ferramenta / ator Apify<input id="an-tool" placeholder="Apify / nome do ator"></label><label class="an-full">Termos, hashtags e critérios<input id="an-terms" placeholder="Ex.: #medievalismo; medievalcore"></label><label class="an-full">Observações metodológicas<textarea id="an-notes" rows="3" placeholder="Recorte temporal, filtros, limites, origem do dataset..."></textarea></label></div></div>
+<div class="an-panel"><h2>02 · Importar e mapear</h2><p>CSV (vírgula, ponto e vírgula ou tabulação) ou JSON (lista de objetos, inclusive exportações Apify). O processamento inicial ocorre no navegador.</p><input id="an-file" type="file" accept=".csv,.json,text/csv,application/json"><p id="an-fileinfo" class="an-status" role="status"></p><div id="an-map" class="an-fields"></div><div class="an-actions"><button class="btn-primary" id="an-normalize" disabled onclick="AN.normalize()">Normalizar e verificar</button><button class="btn-secondary" onclick="AN.clear()">Limpar lote local</button></div></div>
+<div class="an-panel" id="an-reviewpanel" hidden><h2>03 · Revisar registros</h2><p>Categoria inicial sugerida, nunca decisão automática. Duplicatas exatas e possíveis coincidências são sinalizadas; nenhuma linha é apagada.</p><div id="an-kpis" class="an-strip"></div><div class="an-actions"><input id="an-search" placeholder="Buscar texto, plataforma, alerta..." oninput="AN.page(0)"><select id="an-filter" onchange="AN.page(0)"><option value="">Todos</option><option value="alert">Com alerta</option><option value="pendente">Pendentes</option><option value="incluir">Incluir</option><option value="descartar">Descartar</option></select><button class="btn-secondary" onclick="AN.bulk()">Marcar sem alertas para inclusão</button></div><div class="an-tablewrap"><table class="an-table"><thead><tr><th>Fonte / texto</th><th>Alertas</th><th>Categoria sugerida</th><th>Decisão</th></tr></thead><tbody id="an-rows"></tbody></table></div><div class="an-actions"><button class="btn-secondary" onclick="AN.page(-1)">Anterior</button><span id="an-page"></span><button class="btn-secondary" onclick="AN.page(1)">Próxima</button></div><details><summary>Inspecionar registro selecionado (dados originais)</summary><pre id="an-rawpreview">Selecione uma fonte na tabela.</pre></details><div class="an-actions"><button class="btn-secondary" onclick="AN.exportRows('json')">Exportar JSON completo (restrito)</button><button class="btn-secondary" onclick="AN.exportRows('csv')">Exportar CSV normalizado</button><button class="btn-primary" id="an-submit" onclick="AN.submit()">Enviar lote para revisão</button></div><p id="an-labstatus" class="an-status" role="status"></p></div></div></section>
+<section id="view-curadoria" class="view an-new"><div class="an-work an-wide"><div class="an-worktabs" aria-label="Ambiente de revisão"><div><strong>Laboratório e Curadoria</strong><small>Coleta, tratamento e revisão conforme os protocolos de pesquisa</small></div><div class="an-actions"><button class="btn-secondary" onclick="switchView('lab', document.getElementById('an-nav-lab'))" >Laboratório</button><button class="btn-primary" onclick="switchView('curadoria', document.getElementById('an-nav-lab')); AN.refresh()" aria-current="page">Curadoria</button><button class="btn-secondary" onclick="switchView('docs', document.getElementById('an-nav-docs'))">Consultar documentação</button></div></div><div class="an-hero"><div class="an-eyebrow">GOVERNANÇA · REVISÃO HUMANA</div><h1>Curadoria colaborativa</h1><p>Controle de acesso, fila de coleta e decisões documentadas.</p></div><div class="an-panel"><h2>Acesso da equipe</h2><p id="an-role">Visitante · consulta pública</p><div class="an-actions"><button class="btn-primary" onclick="openLoginModal()">Entrar com conta da equipe</button><button class="btn-secondary" onclick="AN.refresh()">Atualizar fila</button></div><p class="an-status" id="an-curstatus" role="status"></p></div><div class="an-panel"><h2>Responsabilidades</h2><div class="an-tablewrap"><table class="an-table"><thead><tr><th>Papel</th><th>Permissões propostas</th></tr></thead><tbody><tr><td>Visitante</td><td>Consultar a interface e a documentação pública.</td></tr><tr><td>Colaborador</td><td>Preparar, enviar e acompanhar seus lotes.</td></tr><tr><td>Curador</td><td>Revisar todos os lotes, aprovar ou rejeitar e revisar o corpus existente.</td></tr><tr><td>Administrador</td><td>Permissões de curador e edição da documentação. Gestão de contas no painel Supabase.</td></tr></tbody></table></div></div><div class="an-panel"><h2>Fila de coletas</h2><p>Os lotes são restritos à equipe autorizada. A aprovação é interna e não equivale à publicação no site.</p><div id="an-queue">Entre com uma conta autorizada para consultar a fila.</div><div id="an-reviewbox" hidden><h3 id="an-batchtitle"></h3><p id="an-batchmeta"></p><div class="an-actions"><button class="btn-secondary" onclick="AN.openBatch()">Abrir lote no laboratório</button><button class="btn-secondary" onclick="AN.exportBatch()">Exportar lote restrito</button></div><label>Justificativa da revisão<textarea id="an-reason" rows="3"></textarea></label><div class="an-actions"><button class="btn-primary" id="an-approve" onclick="AN.decide('aprovado')">Aprovar lote revisado</button><button class="btn-secondary" id="an-reject" onclick="AN.decide('rejeitado')">Rejeitar lote</button></div></div></div><div class="an-panel"><h2>Limites de publicação</h2><p>O corpus histórico ainda está incorporado ao HTML do GitHub Pages. Ocultar registros na interface não os torna privados. Antes de disponibilizar dados sensíveis ou ampliar a equipe, configure as políticas do banco e migre o corpus público para uma seleção efetivamente autorizada. A fila nova não é publicada no HTML.</p></div></div></section>
+
   <!-- VIEW 1: DATA -->
   <section id="view-data" class="view active">
     <aside class="sidebar">
@@ -1180,6 +1197,7 @@ function switchView(viewId, btn) {
   document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   document.getElementById('view-' + viewId).classList.add('active');
+  if (viewId === 'lab' || viewId === 'curadoria') btn = document.getElementById('an-nav-lab');
   if (btn) btn.classList.add('active');
   if (viewId === 'analysis') renderAnalysis();
   if (viewId === 'public') { pubUiLimit = 24; renderPublicUI(); }
@@ -2105,7 +2123,7 @@ init();
   };
   window.hideCoocTip = function() { document.getElementById('cooc-matrix-tooltip').style.display = 'none'; };
   window.jumpToDataWithTag = function(tag) {
-    const dataBtn = document.querySelector('header nav .nav-btn');
+    const dataBtn = document.querySelector('header nav [data-an-data]');
     if (typeof switchView === 'function') switchView('data', dataBtn);
     if (typeof switchType === 'function') switchType('pubs');
     if (typeof resetFilters === 'function') resetFilters();
@@ -2118,6 +2136,54 @@ init();
   };
 })();
   
+</script>
+
+<script id="an-lab-script">
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n;}, set=(id,t)=>{$(id).textContent=t;}, status=(id,t)=>set(id,t), value=id=>$(id).value.trim();
+const docs={
+projeto:['Sobre o projeto','Objeto, finalidade e escopo','O Acervo Neomedieval é uma proposta de infraestrutura de pesquisa em História Digital voltada à identificação, organização e análise de usos contemporâneos do passado medieval em ambientes digitais. O interesse não se limita à exatidão das representações: busca compreender como referências medievais são mobilizadas em disputas políticas, práticas culturais, experiências estéticas, divulgação histórica e formas de interpretação do presente.\n\nO corpus inicial contém 1.753 publicações de X, TikTok, YouTube e Instagram, organizadas em uma base relacional de publicações, autores, categorias e marcadores. Trata-se de um recorte exploratório, não de um inventário exaustivo da internet.\n\nObjetivos: reunir vestígios digitais com proveniência registrada; identificar padrões de circulação e apropriação; apoiar a leitura contextual das fontes; explicitar critérios e limites da pesquisa; e oferecer uma infraestrutura de curadoria colaborativa.'],
+conceitos:['Objeto e conceitos','Medievalidade, recepção e apropriação','O medievo histórico e suas reelaborações posteriores não são equivalentes. O medievalismo pode ser entendido, como ponto de partida operacional, como o conjunto de recepções, recriações e usos posteriores do passado medieval. O neomedievalismo, no âmbito deste acervo, designa um campo de investigação de apropriações contemporâneas, especialmente aquelas mediadas por culturas digitais. Essas definições são provisórias e devem ser debatidas e refinadas no trabalho historiográfico.\n\nUma publicação pode mobilizar a Idade Média como referência histórica, linguagem visual, repertório ficcional, metáfora social ou instrumento de legitimação. A presença de uma palavra ou hashtag não basta para demonstrar pertencimento ao fenômeno: a relação deve ser interpretada no contexto da fonte.'],
+metodo:['Metodologia e coleta','Da busca à interpretação','A coleta inicial foi realizada mediante datasets do Apify em quatro plataformas. A busca por termos e hashtags constitui um procedimento de seleção, não uma amostragem probabilística. Cada nova coleta deverá registrar responsável, data, plataforma, termos empregados, ferramenta ou ator, parâmetros disponíveis, filtros e recorte temporal. Os arquivos originais devem ser preservados em ambiente restrito quando necessário e autorizado.\n\nO fluxo de trabalho compreende: delimitação do problema; coleta; registro da proveniência; mapeamento dos campos; normalização; detecção de duplicatas; leitura contextual; classificação preliminar; revisão humana; e decisão documentada sobre inclusão ou descarte.\n\nA versão inicial do acervo informa 37 duplicatas removidas na unificação dos datasets. O novo laboratório apenas sinaliza coincidências, sem excluir linhas automaticamente. A revisão deve distinguir duplicação de um mesmo registro, republicação, circulação entre plataformas e semelhança textual.'],
+modelo:['Modelo e categorias','Uma classificação interpretativa e revisável','O modelo associa publicações, perfis, categorias e hashtags. Os identificadores de fonte devem ser estáveis e separados dos identificadores internos. Métricas de engajamento são observações da coleta e podem mudar. Valores ausentes não devem ser convertidos em zero.\n\nAs categorias são eixos de leitura, não propriedades intrínsecas ou definitivas das fontes. Uma publicação pode dialogar com mais de um eixo; a escolha de uma categoria principal serve à organização e deve ser justificada quando houver ambiguidade. O eixo geral funciona como fila de revisão, não como categoria residual definitiva.'],
+analise:['Análise e limites','O que os indicadores permitem afirmar','As frequências, coocorrências de hashtags e métricas de engajamento descrevem o corpus observado. Não demonstram por si mesmas causalidade, intenção de autores, adesão ideológica, representatividade social ou alcance de toda a internet. A seleção depende dos termos de busca, da disponibilidade de dados, das condições de acesso, das interfaces e dos algoritmos das plataformas.\n\nComparações entre plataformas exigem atenção às diferenças de métricas, cobertura e tamanho das amostras. As redes de coocorrência indicam associação de marcadores no corpus; devem ser interpretadas com leitura qualitativa das fontes. Registre a data e a versão da base em qualquer análise ou exportação.'],
+etica:['Ética e proteção de dados','Acesso público não é autorização irrestrita','O fato de uma publicação estar acessível na internet não elimina obrigações éticas, de proteção de dados e de direitos autorais. A coleta deve ser proporcional à finalidade acadêmica, com minimização de identificadores, atenção a menores, dados sensíveis, grupos vulneráveis e riscos de reidentificação. Evite coletar conteúdo privado, contornar restrições ou republicar material removido sem uma justificativa ética e jurídica específica.\n\nNa interface pública, prefira agregados e referências mínimas às fontes quando a exposição de perfis ou trechos não for necessária. Não reproduza mídia integral indiscriminadamente. Verifique termos das plataformas, direitos de uso, LGPD e orientação institucional sobre eventual avaliação ética (CEP/CONEP, quando aplicável). Não se presume dispensa automática de análise ética.\n\nDefina um canal institucional de correção e remoção antes da divulgação ampla, com responsável, critérios de resposta e registro restrito das decisões. A equipe deve definir prazos de retenção, acesso e descarte. O HTML histórico ainda contém registros brutos: esconder uma linha na tela não impede sua leitura no código-fonte. A publicação segura requer uma seleção pública independente e revisão das fontes já incorporadas.'],
+infra:['Infraestrutura e governança','GitHub Pages, Supabase e rastreabilidade','O GitHub Pages hospeda a interface estática; o Supabase oferece autenticação e persistência das revisões. As novas coletas utilizam uma área restrita de preparação e revisão, mediante configuração das tabelas e políticas de acesso fornecidas com esta versão. Nenhuma credencial administrativa, chave service_role ou token privado de coleta deve ser incluído no HTML ou em repositório público.\n\nVisitantes consultam o acervo e a documentação; colaboradores submetem e acompanham seus lotes; curadores revisam e decidem; administradores gerem papéis e documentação. O controle real é feito no banco de dados, não por botões ocultos. A autorização para incluir um lote é interna; a publicação exige uma etapa posterior de seleção ética e integração ao corpus.\n\nA documentação é um protocolo vivo. Alterações devem ser datadas e acompanhadas de justificativa no histórico de trabalho da equipe. As versões e políticas devem ser revisadas antes de ampliar a colaboração.']};
+let docKey='projeto', cloudDocs={}, raw=[], rows=[], batchId=null, mapping={}, pageNum=0, activeBatch=null, user=null, role='visitante', db=null, fileName='', busy=false;
+const canReview=()=>['curador','administrador'].includes(role), canSubmit=()=>['colaborador','curador','administrador'].includes(role), canEdit=()=>role==='administrador';
+function drawDoc(){const [title,desc,body]=docs[docKey];set('an-doctitle',title);set('an-docdesc',desc);const box=$('an-docbody');box.replaceChildren();box.append(el('h2',title),el('div',cloudDocs[docKey]?.body??body,'an-docpara'));if(docKey==='modelo'){const t=el('div');for(const c of INITIAL_CATS){t.append(el('h3',c.id+' · '+c.nome),el('p',c.def));}box.append(t);}if(cloudDocs[docKey])box.append(el('p','Atualizado em '+new Date(cloudDocs[docKey].updated_at).toLocaleString('pt-BR'),'an-status'));$('an-docedit').hidden=true;$('an-docbutton').hidden=!canEdit();for(const b of $('an-docnav').children)b.classList.toggle('active',b.dataset.key===docKey);}
+async function reloadDocs(){if(!db){drawDoc();return;}const {data,error}=await db.from('an_documentacao').select('section,body,updated_at');if(error){status('an-docstatus','Documentação padrão local. Para edição compartilhada, instale a migração SQL.');return;}cloudDocs=Object.fromEntries(data.map(x=>[x.section,x]));drawDoc();status('an-docstatus','Documentação sincronizada.');}
+function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type}));const a=el('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);}
+const fields={plat:['Plataforma','platform','plat','source'],orig:['ID externo','id','orig','videoId','tweetId','postId','shortCode','aweme_id','id_str'],url:['URL da fonte','url','webVideoUrl','videoUrl','tweetUrl','postUrl','link','inputUrl'],txt:['Texto / título','txt','text','fullText','full_text','caption','title','description','desc'],data:['Data da publicação','data','createdAt','date','createTimeISO','timestamp','publishedAt','takenAt','createTime'],aut_h:['Perfil / canal','aut_h','author.userName','author.username','authorMeta.name','ownerUsername','channelName','username','authorName','user.screen_name'],aut_n:['Nome exibido','aut_n','author.name','authorMeta.nickName','ownerFullName','channelName','authorName'],tags:['Hashtags','tags','hashtags','hashTags','entities.hashtags'],lang:['Idioma','lang','language'],curt:['Curtidas','curt','likesCount','likeCount','diggCount','favorite_count'],com:['Comentários','com','commentsCount','commentCount','replyCount'],comp:['Compartilhamentos','comp','shareCount','retweetCount','repostCount'],vis:['Visualizações','vis','viewCount','playCount','views']};
+function get(o,path){if(!path)return null;return path.split('.').reduce((v,k)=>v!=null&&Object.prototype.hasOwnProperty.call(v,k)?v[k]:undefined,o);}
+function flatten(o,p='',out=new Set(),d=0){if(d>5||!o||typeof o!=='object'||Array.isArray(o))return out;for(const [k,v] of Object.entries(o)){const key=p?p+'.'+k:k;out.add(key);if(v&&typeof v==='object'&&!Array.isArray(v))flatten(v,key,out,d+1);}return out;}
+function str(v){return v==null?'':typeof v==='object'?JSON.stringify(v):String(v).trim();}
+function parseCSV(text){text=text.replace(/^\uFEFF/,'');const line=text.split(/\r?\n/)[0];const delim=[',',';','\t'].sort((a,b)=>line.split(b).length-line.split(a).length)[0];let cells=[],cell='',quoted=false,records=[];for(let i=0;i<text.length;i++){const c=text[i];if(c==='"'){if(quoted&&text[i+1]==='"'){cell+='"';i++;}else if(quoted||cell==='')quoted=!quoted;else cell+=c;}else if(!quoted&&c===delim){cells.push(cell);cell='';}else if(!quoted&&(c==='\r'||c==='\n')){if(c==='\r'&&text[i+1]==='\n')i++;cells.push(cell);records.push(cells);cells=[];cell='';}else cell+=c;}if(quoted)throw Error('CSV com aspas não fechadas.');if(cell||cells.length){cells.push(cell);records.push(cells);}const head=records.shift()?.map(s=>s.trim());if(!head?.length||head.some(x=>!x)||new Set(head).size!==head.length)throw Error('Cabeçalhos vazios ou repetidos.');return records.filter(r=>r.some(x=>x.trim())).map((r,i)=>{if(r.length!==head.length)throw Error('Linha '+(i+2)+' com número de colunas diferente do cabeçalho.');return Object.fromEntries(head.map((h,j)=>[h,r[j]]));});}
+async function readFile(f){try{if(!f)return;if(f.size>25*1024*1024)throw Error('Arquivo acima de 25 MB; divida em lotes menores.');const text=(await f.text()).replace(/^\uFEFF/,'');let data;if(/\.json$/i.test(f.name)){data=JSON.parse(text);if(!Array.isArray(data))data=data.items??data.data??data.results??data.records;}else data=parseCSV(text);if(!Array.isArray(data)||!data.length||data.some(x=>!x||typeof x!=='object'||Array.isArray(x)))throw Error('Esperada uma lista não vazia de objetos.');if(data.length>10000)throw Error('Limite de 10.000 registros por importação local.');raw=data;rows=[];activeBatch=null;batchId=crypto.randomUUID();fileName=f.name;$('an-reviewpanel').hidden=true;const keys=[...new Set(data.slice(0,200).flatMap(x=>[...flatten(x)]))].sort();$('an-map').replaceChildren();mapping={};for(const [field,[label,...aliases]] of Object.entries(fields)){const l=el('label',label), s=el('select');s.append(new Option('Não mapeado',''));for(const k of keys)s.add(new Option(k,k));const hit=[field,...aliases].map(a=>keys.find(k=>k.toLowerCase()===a.toLowerCase())).find(Boolean);s.value=hit||'';mapping[field]=s.value;s.onchange=()=>mapping[field]=s.value;l.append(s);$('an-map').append(l);}$('an-normalize').disabled=false;status('an-fileinfo',data.length+' registros lidos. Confira os campos antes da normalização.');}catch(e){status('an-fileinfo',e.message);$('an-normalize').disabled=true;}}
+function platform(v,url){const a=str(v).toLowerCase();if(['x','twitter','x.com','twitter.com'].includes(a))return 'X';if(a.includes('tiktok'))return 'TikTok';if(a.includes('youtube'))return 'YouTube';if(a.includes('instagram'))return 'Instagram';try{const h=new URL(url).hostname.toLowerCase().replace(/^(www\.|m\.)/,'');if(h==='x.com'||h==='twitter.com')return 'X';if(h==='youtu.be'||h==='youtube.com')return 'YouTube';if(h==='instagram.com')return 'Instagram';if(h==='tiktok.com'||h.endsWith('.tiktok.com'))return 'TikTok';}catch(e){}return '';}
+function canon(url){try{const u=new URL(url);if(!['https:','http:'].includes(u.protocol)||u.username||u.password)return '';let h=u.hostname.toLowerCase().replace(/^(www\.|m\.)/,'');const p=u.pathname.replace(/\/$/,'');if(h==='twitter.com')h='x.com';if(h==='x.com'){const m=p.match(/\/status\/(\d+)/);if(m)return 'https://x.com/i/status/'+m[1];}if(h==='youtu.be')return 'https://youtube.com/watch?v='+p.slice(1);if(h==='youtube.com'){const id=u.searchParams.get('v')||p.match(/^\/(?:shorts|live|embed)\/([^/]+)/)?.[1];if(id)return 'https://youtube.com/watch?v='+id;}if(h==='instagram.com'){const m=p.match(/^\/(?:p|reel|tv)\/([^/]+)/);if(m)return 'https://instagram.com/p/'+m[1];}const query=new URLSearchParams(u.search);for(const k of [...query.keys()])if(/^utm_|^(fbclid|igsh|si|feature|ref_src)$/i.test(k))query.delete(k);query.sort();return 'https://'+h+(u.port?':'+u.port:'')+p+(query.size?'?'+query:'');}catch(e){return '';}}
+function idFromUrl(plat,url){try{const u=new URL(canon(url));if(plat==='YouTube')return u.searchParams.get('v')||'';if(plat==='X')return u.pathname.match(/\/status\/(\d+)/)?.[1]||'';if(plat==='Instagram')return u.pathname.match(/\/p\/([^/]+)/)?.[1]||'';if(plat==='TikTok')return u.pathname.match(/\/video\/(\d+)/)?.[1]||'';}catch(e){}return '';}
+function number(v){if(v===null||v===undefined||str(v)==='')return null;const s=str(v);if(!/^\d+(?:\.0+)?$/.test(s))return null;const n=Number(s);return Number.isSafeInteger(n)&&n>=0?n:null;}
+function date(v){if(v==null||v==='')return null;let s=str(v);if(/^\d{10}$/.test(s)||/^\d{13}$/.test(s)){const d=new Date(Number(s)*(s.length===10?1000:1));return Number.isNaN(d.getTime())?null:d.toISOString();}if(/^\d{4}-\d{2}-\d{2}$/.test(s)){const d=new Date(s+'T00:00:00Z');return !Number.isNaN(d.getTime())&&d.toISOString().slice(0,10)===s?s:null;}if(!/^\d{4}-\d{2}-\d{2}[T ]/.test(s)||!/(Z|[+-]\d{2}:?\d{2})$/i.test(s))return null;const d=new Date(s);return Number.isNaN(d.getTime())?null:d.toISOString();}
+function tags(v,txt){let arr=Array.isArray(v)?v:typeof v==='string'?v.split(/[;,\s]+/):[];arr=arr.map(x=>str(typeof x==='object'?x.name??x.tag??x.text??x.hashtag:x)).filter(Boolean).map(x=>x.replace(/^#+/,'').toLowerCase());for(const m of txt.matchAll(/#([\p{L}\p{N}_]+)/gu))arr.push(m[1].toLowerCase());return [...new Set(arr.filter(Boolean))].map(x=>'#'+x).join(', ');}
+function suggest(t){t=t.toLowerCase();const rules=[['CAT-01',/neofeudal|tecnofeudal|technofeudal|nationalis|nacionalis|geopol[ií]tic/],['CAT-02',/retrocesso|idade das trevas|dark ages|obscurant|regress|religião/],['CAT-03',/historiador|historiografia|historiador|medieval history|história medieval|manuscrito|historians?/],['CAT-04',/medievalcore|aesthetic|estética|ai art|inteligência artificial/],['CAT-05',/dungeons|rpg|elden ring|game of thrones|fantasia|fantasy|videogame/],['CAT-06',/arquitetura|architecture|gótico|gothic|castle|castelo|catedral|cathedral/]];const hits=rules.filter(x=>x[1].test(t));return hits.length===1?hits[0][0]:'CAT-07';}
+function textKey(t){return t.toLowerCase().normalize('NFKC').replace(/https?:\/\/\S+/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();}
+function normalize(){if(!raw.length)return;const seenId=new Map(),seenUrl=new Map(),seenText=new Map();const remember=(p,label)=>{if(p.plat&&p.orig)seenId.set(p.plat+'|'+p.orig,label);const u=canon(p.url);if(u)seenUrl.set(u,label);const t=textKey(str(p.txt));if(t.length>=70)seenText.set(t,label);};for(const p of INITIAL_PUBS)remember(p,p.id);rows=raw.map((r,i)=>{const a=f=>get(r,mapping[f]),alerts=[];const url=str(a('url')),txt=str(a('txt'));const detected=platform(a('plat'),url),chosen=value('an-platform'),plat=detected||chosen;const orig=idFromUrl(plat,url)||str(a('orig'));if(typeof a('orig')==='number'&&!Number.isSafeInteger(a('orig'))&&!idFromUrl(plat,url))alerts.push('ID numérico pode ter perdido precisão');if(chosen&&detected&&chosen!==detected)alerts.push('Plataforma difere da coleta');if(!plat)alerts.push('Plataforma ausente');if(!canon(url))alerts.push('URL ausente ou inválida');if(!orig)alerts.push('ID externo ausente');if(!txt)alerts.push('Texto ausente');const dt=date(a('data'));if(!dt)alerts.push('Data ausente ou ambígua (verifique fuso)');const p={id:'IMP-'+batchId+'-'+(i+1),plat,orig,url,txt,data:dt?dt.slice(0,10):null,utc:dt&&dt.includes('T')?dt:null,ano:dt?Number(dt.slice(0,4)):null,aut_id:'',aut_h:str(a('aut_h')),aut_n:str(a('aut_n')),tags:tags(a('tags'),txt),lang:str(a('lang')),cat_id:suggest(txt),cat2:'',st:'Pendente Revisão'};for(const f of ['curt','com','comp','vis']){p[f]=number(a(f));if(str(a(f))&&p[f]===null)alerts.push(fields[f][0]+': valor não interpretado');}p.cat=INITIAL_CATS.find(c=>c.id===p.cat_id)?.nome||'';const idKey=plat&&orig?plat+'|'+orig:'',u=canon(url),t=textKey(txt);if(idKey&&seenId.has(idKey))alerts.push('Duplicata por ID: '+seenId.get(idKey));if(u&&seenUrl.has(u))alerts.push('Duplicata por URL: '+seenUrl.get(u));if(t.length>=70&&seenText.has(t))alerts.push('Possível coincidência textual: '+seenText.get(t));remember(p,p.id);return {publication:p,raw:r,alerts,decision:'pendente'};});$('an-reviewpanel').hidden=false;pageNum=0;drawRows();status('an-labstatus','Normalização concluída. Revise os registros e os alertas.');}
+function metadata(){return {responsavel:value('an-resp'),data_coleta:value('an-date'),plataforma:value('an-platform')||'Mista / detectada',ferramenta:value('an-tool'),termos:value('an-terms'),notas:value('an-notes'),arquivo:fileName,mapeamento:{...mapping},total:rows.length};}
+function drawRows(){const q=value('an-search').toLowerCase(),f=value('an-filter');const filtered=rows.map((r,i)=>({r,i})).filter(({r})=>(!f||(f==='alert'?r.alerts.length:r.decision===f))&&(!q||[r.publication.txt,r.publication.plat,r.publication.orig,...r.alerts].join(' ').toLowerCase().includes(q)));const pages=Math.max(1,Math.ceil(filtered.length/25));pageNum=Math.max(0,Math.min(pageNum,pages-1));set('an-page',`${pageNum+1} / ${pages} · ${filtered.length} registros`);const k=$('an-kpis');k.replaceChildren();for(const [n,label] of [[rows.length,'Registros'],[rows.filter(x=>x.alerts.length).length,'Com alertas'],[rows.filter(x=>x.decision==='incluir').length,'Incluir'],[rows.filter(x=>x.decision==='pendente').length,'Pendentes']]){const b=el('div');b.append(el('strong',n),el('span',label));k.append(b);}const body=$('an-rows');body.replaceChildren();for(const {r,i} of filtered.slice(pageNum*25,pageNum*25+25)){const p=r.publication,tr=el('tr'),td=el('td'),button=el('button',(p.txt||'(sem texto)').slice(0,220),'an-source');button.onclick=()=>{$('an-rawpreview').textContent=JSON.stringify(r,null,2);$('an-rawpreview').parentElement.open=true;};td.append(button,el('small',[p.plat,p.data,p.orig].filter(Boolean).join(' · ')));const alert=el('td',r.alerts.join('\n')||'—');alert.style.whiteSpace='pre-line';const cat=el('td'),s=el('select');for(const c of INITIAL_CATS)s.add(new Option(c.nome,c.id));s.value=p.cat_id;s.onchange=()=>{p.cat_id=s.value;p.cat=INITIAL_CATS.find(c=>c.id===s.value).nome;};cat.append(s);const d=el('td'),sel=el('select');for(const [v,l] of [['pendente','Pendente'],['incluir','Incluir'],['descartar','Descartar']])sel.add(new Option(l,v));sel.value=r.decision;sel.onchange=()=>{r.decision=sel.value;drawRows();};d.append(sel);tr.append(td,alert,cat,d);body.append(tr);}$('an-submit').disabled=!canSubmit()||!!activeBatch||busy;}
+function csvCell(v){let s=str(v);if(/^[\s]*[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function exportRows(format){if(!rows.length)return;const payload={id:batchId,metadata:metadata(),registros:rows};if(format==='json')download('coleta-'+batchId+'.json',JSON.stringify(payload,null,2),'application/json');else{const keys=[...Object.keys(rows[0].publication),'decision','alerts'];const csv=[keys.join(','),...rows.map(r=>keys.map(k=>csvCell(k==='decision'?r.decision:k==='alerts'?r.alerts.join('; '):r.publication[k])).join(','))].join('\r\n');download('coleta-'+batchId+'.csv','\uFEFF'+csv,'text/csv;charset=utf-8');}}
+function clear(){raw=[];rows=[];mapping={};batchId=null;activeBatch=null;fileName='';$('an-file').value='';$('an-map').replaceChildren();$('an-normalize').disabled=true;$('an-reviewpanel').hidden=true;set('an-rawpreview','Selecione uma fonte na tabela.');status('an-fileinfo','Lote local limpo.');}
+async function submit(){if(!canSubmit()||!db||busy||activeBatch||!rows.length)return;const m=metadata();if(!m.responsavel||!m.data_coleta||!m.ferramenta||!m.termos){status('an-labstatus','Preencha responsável, data, ferramenta e termos da coleta.');return;}if(rows.length>2000){status('an-labstatus','Envie lotes de até 2.000 registros.');return;}const payload={id:batchId,metadata:m,registros:rows};if(new Blob([JSON.stringify(payload)]).size>5*1024*1024){status('an-labstatus','Lote acima de 5 MB; divida o arquivo.');return;}if(!confirm('Enviar os registros originais e normalizados à área restrita da equipe? Confirme que a coleta foi autorizada e minimizada.'))return;busy=true;drawRows();try{const {error}=await db.from('an_coletas').insert({...payload,created_by:user.id});if(error)throw error;status('an-labstatus','Lote enviado para revisão. Não foi publicado.');activeBatch={id:batchId};await refresh();}catch(e){status('an-labstatus','Não enviado: '+e.message);}finally{busy=false;drawRows();}}
+async function refresh(){if(!db||!canSubmit()){set('an-queue','Entre com uma conta autorizada para consultar a fila.');$('an-reviewbox').hidden=true;return;}const {data,error}=await db.from('an_coletas').select('id,metadata,status,created_at,reviewed_at').order('created_at',{ascending:false}).limit(100);if(error){status('an-curstatus','Não foi possível carregar a fila: '+error.message);return;}const box=$('an-queue');box.replaceChildren();if(!data.length)box.append(el('p','Nenhuma coleta registrada.'));for(const b of data){const item=el('div',null,'an-queueitem'),text=el('div');text.append(el('strong',(b.metadata?.arquivo||b.id)+' · '+b.status),el('small',(b.metadata?.plataforma||'')+' · '+(b.metadata?.total??'?')+' registros · '+new Date(b.created_at).toLocaleDateString('pt-BR')));const btn=el('button','Detalhes','btn-secondary');btn.onclick=()=>selectBatch(b.id);item.append(text,btn);box.append(item);}status('an-curstatus','Fila atualizada · até 100 lotes recentes.');}
+let selectedBatch=null;
+async function selectBatch(id){const {data,error}=await db.from('an_coletas').select('*').eq('id',id).single();if(error){status('an-curstatus',error.message);return;}selectedBatch=data;$('an-reviewbox').hidden=false;set('an-batchtitle',data.metadata?.arquivo||data.id);set('an-batchmeta',`${data.status} · ${data.registros.length} registros · ${data.metadata?.termos||''}`);$('an-reason').value=data.review_reason||'';$('an-reason').disabled=!canReview()||data.status!=='pendente';$('an-approve').hidden=$('an-reject').hidden=!canReview()||data.status!=='pendente';}
+function openBatch(){if(!selectedBatch)return;if(rows.length&&!confirm('Substituir o lote local aberto? Exporte primeiro se necessário.'))return;clear();const b=selectedBatch;activeBatch=b;batchId=b.id;rows=JSON.parse(JSON.stringify(b.registros));fileName=b.metadata?.arquivo||'';mapping=b.metadata?.mapeamento||{};for(const [id,key] of [['an-resp','responsavel'],['an-date','data_coleta'],['an-platform','plataforma'],['an-tool','ferramenta'],['an-terms','termos'],['an-notes','notas']])$(id).value=b.metadata?.[key]||'';$('an-reviewpanel').hidden=false;pageNum=0;drawRows();status('an-labstatus','Lote da fila. As alterações de categoria e decisão só serão registradas quando o curador aprovar o lote na aba Curadoria.');switchView('lab',$('an-nav-lab'));}
+async function decide(decision){if(!canReview()||!selectedBatch||busy)return;const reason=value('an-reason');if(!reason){status('an-curstatus','Informe a justificativa da decisão.');return;}const reviewed=activeBatch?.id===selectedBatch.id&&rows.length?rows:selectedBatch.registros;if(decision==='aprovado'&&(activeBatch?.id!==selectedBatch.id||reviewed.some(r=>r.decision==='pendente')||!reviewed.some(r=>r.decision==='incluir'))){status('an-curstatus','Abra o lote no laboratório, revise todas as linhas e marque pelo menos uma para inclusão.');return;}if(!confirm('Confirmar '+decision+'? A decisão ficará registrada e não publicará o lote.'))return;busy=true;try{const {error}=await db.rpc('an_revisar_coleta',{p_id:selectedBatch.id,p_status:decision,p_reason:reason,p_registros:reviewed});if(error)throw error;status('an-curstatus','Decisão registrada. Lote continua restrito.');await selectBatch(selectedBatch.id);await refresh();}catch(e){status('an-curstatus','Não registrado: '+e.message);}finally{busy=false;}}
+const AN={normalize,clear,exportRows,submit,refresh,openBatch,decide,reloadDocs,page(n){pageNum=n===0?0:pageNum+n;drawRows();},bulk(){for(const r of rows)if(!r.alerts.length&&r.decision==='pendente')r.decision='incluir';drawRows();},editDoc(){if(!canEdit())return;$('an-docinput').value=cloudDocs[docKey]?.body??docs[docKey][2];$('an-docedit').hidden=false;},cancelDoc(){$('an-docedit').hidden=true;},async saveDoc(){if(!canEdit()||!db)return;const body=value('an-docinput');if(!body)return;const {error}=await db.from('an_documentacao').upsert({section:docKey,body,updated_by:user.id,updated_at:new Date().toISOString()});if(error){status('an-docstatus','Não salvo: '+error.message);return;}await reloadDocs();},exportDocs(){download('documentacao-acervo.txt',Object.entries(docs).map(([k,[t,d,b]])=>t+'\n'+d+'\n\n'+(cloudDocs[k]?.body??b)).join('\n\n---\n\n')+'\n\nCategorias\n'+INITIAL_CATS.map(c=>c.id+' '+c.nome+'\n'+c.def).join('\n\n'),'text/plain;charset=utf-8');},exportBatch(){if(selectedBatch)download('lote-'+selectedBatch.id+'.json',JSON.stringify(selectedBatch,null,2),'application/json');},async session(client,u,r){db=client;user=u;role=r||'visitante';if(!u){clear();selectedBatch=null;$('an-reason').value='';$('an-reviewbox').hidden=true;}set('an-role',u?'Sessão ativa · '+role:'Visitante · consulta pública');status('an-curstatus',role==='legado'?'Modo legado: curadoria antiga preservada. Instale a migração antes de convidar colaboradores.':role==='sem_perfil'?'Conta sem papel autorizado. Solicite acesso ao administrador.':'');drawDoc();if(rows.length)drawRows();await reloadDocs();await refresh();}};
+window.AN=AN;for(const [k,[title]] of Object.entries(docs)){const b=el('button',title);b.dataset.key=k;b.onclick=()=>{docKey=k;drawDoc();};$('an-docnav').append(b);}$('an-file').addEventListener('change',e=>readFile(e.target.files[0]));$('an-date').value=new Date().toLocaleDateString('en-CA');drawDoc();
+})();
 </script>
 
 <!-- AN_CLOUD_JS_START -->
@@ -2135,6 +2201,9 @@ init();
   const sb = window.supabase.createClient(SB_URL, SB_KEY);
 
   let currentUser = null;
+  let currentRole = 'visitante';
+  let authGeneration = 0;
+  const canCurate = () => !!currentUser && ['curador','administrador','legado'].includes(currentRole);
   let cloudOverrides = new Map();
 
   function getPubsArray() {
@@ -2218,7 +2287,7 @@ init();
   }
 
   async function saveOverrideToCloud(pubId, catId, status) {
-    if (!currentUser) return false;
+    if (!canCurate()) return false;
     const statusEl = document.getElementById('an-cloud-status-msg');
     if (statusEl) statusEl.textContent = 'Salvando na nuvem...';
 
@@ -2251,24 +2320,38 @@ init();
     pill.title = `${count} classificações manuais sincronizadas na nuvem`;
   }
 
-  function setCuratorMode(user) {
+  async function setCuratorMode(user) {
+    const generation = ++authGeneration;
     currentUser = user || null;
-    document.body.classList.toggle('an-curator-mode', !!currentUser);
+    currentRole = currentUser ? 'sem_perfil' : 'visitante';
+    document.body.classList.remove('an-curator-mode');
+    if (currentUser) {
+      try {
+        const { data, error } = await sb.rpc('an_meu_papel');
+        if (generation !== authGeneration) return;
+        // Compatibility for the existing one-person installation only.
+        if (error && error.code === 'PGRST202') currentRole = 'legado';
+        else if (!error) currentRole = ['colaborador','curador','administrador'].includes(data) ? data : 'sem_perfil';
+      } catch(e) { console.warn('Papel não verificado', e); }
+    }
+    if (generation !== authGeneration) return;
+    document.body.classList.toggle('an-curator-mode', canCurate());
 
     const btn = document.getElementById('an-auth-btn');
     if (btn) {
       if (currentUser) {
         btn.classList.add('is-logged');
-        btn.innerHTML = '🔓 Modo Curadora · Sair';
+        btn.textContent = 'Sair · ' + currentRole;
         btn.title = 'Logada como ' + (currentUser.email || '') + ' (clique para sair)';
       } else {
         btn.classList.remove('is-logged');
-        btn.innerHTML = '🔒 Curadoria';
-        btn.title = 'Entrar no Modo Curadora para editar categorias';
+        btn.textContent = 'Entrar';
+        btn.title = 'Entrar na equipe para editar categorias';
       }
     }
     enforceInspectorMode();
     try { if (typeof refreshVisibleCorpusUI === 'function') refreshVisibleCorpusUI(); } catch (e) {}
+    if (window.AN) await window.AN.session(sb, currentUser, currentRole);
   }
 
   function injectHeaderAndModal() {
@@ -2294,11 +2377,11 @@ init();
       authBtn.id = 'an-auth-btn';
       authBtn.type = 'button';
       authBtn.className = 'an-auth-btn';
-      authBtn.innerHTML = '🔒 Curadoria';
+      authBtn.textContent = 'Entrar';
       authBtn.onclick = async function() {
         if (currentUser) {
           await sb.auth.signOut();
-          setCuratorMode(null);
+          await setCuratorMode(null);
         } else {
           openLoginModal();
         }
@@ -2312,12 +2395,12 @@ init();
       backdrop.innerHTML = `
         <div class="an-login-modal" role="dialog" aria-modal="true" aria-labelledby="an-login-title">
           <div class="an-login-head">
-            <h3 id="an-login-title">Acesso da Curadoria</h3>
+            <h3 id="an-login-title">Acesso da equipe</h3>
             <button type="button" class="an-login-close" onclick="closeAnLogin()">✕</button>
           </div>
           <form class="an-login-body" id="an-login-form">
             <p style="margin:0; font-size:12px; color:var(--ng-muted, #55665B); line-height:1.45;">
-              Entre com seu e-mail e senha de curadora para habilitar a revisão manual das categorias diretamente no acervo online.
+              Entre com o e-mail e a senha da equipe. As permissões dependem do papel autorizado no Supabase.
             </p>
             <div class="an-login-field">
               <label for="an-login-email">E-mail</label>
@@ -2328,7 +2411,7 @@ init();
               <input id="an-login-pass" type="password" required placeholder="••••••••" autocomplete="current-password" />
             </div>
             <div id="an-login-msg" class="an-login-msg"></div>
-            <button type="submit" class="an-login-submit" id="an-login-submit-btn">Entrar no Modo Curadora</button>
+            <button type="submit" class="an-login-submit" id="an-login-submit-btn">Entrar na equipe</button>
           </form>
         </div>
       `;
@@ -2351,14 +2434,14 @@ init();
 
         const { data, error } = await sb.auth.signInWithPassword({ email, password });
         submitBtn.disabled = false;
-        submitBtn.textContent = 'Entrar no Modo Curadora';
+        submitBtn.textContent = 'Entrar na equipe';
 
         if (error) {
           msg.className = 'an-login-msg err';
           msg.textContent = 'E-mail ou senha incorretos. Verifique no painel do Supabase.';
           return;
         }
-        setCuratorMode(data.user);
+        await setCuratorMode(data.user);
         closeAnLogin();
       });
     }
@@ -2387,7 +2470,7 @@ init();
     const insp = getInspectorContainer();
     if (!insp) return;
 
-    const isCurator = !!currentUser;
+    const isCurator = canCurate();
     const text = insp.textContent || '';
     const idMatch = text.match(/\bNM-\d+\b/);
     const currentPubId = idMatch ? idMatch[0] : null;
@@ -2437,7 +2520,7 @@ init();
   // Intercepta salvamentos feitos pelo usuário logado no Inspector e envia para o Supabase
   function attachSaveInterceptors() {
     document.addEventListener('click', (e) => {
-      if (!currentUser) return;
+      if (!canCurate()) return;
       const btn = e.target.closest('.btn-save, button[onclick*="save"], button[onclick*="update"]');
       if (!btn) return;
       const insp = getInspectorContainer();
@@ -2459,7 +2542,7 @@ init();
 
     // Também captura mudanças diretas em selects de edição (caso não exista botão Salvar separado)
     document.addEventListener('change', (e) => {
-      if (!currentUser) return;
+      if (!canCurate()) return;
       const sel = e.target;
       if (sel.tagName !== 'SELECT') return;
       const insp = getInspectorContainer();
@@ -2502,7 +2585,7 @@ init();
 
     // Verifica se a curadora já estava logada neste navegador
     const { data } = await sb.auth.getSession();
-    setCuratorMode(data && data.session ? data.session.user : null);
+    await setCuratorMode(data && data.session ? data.session.user : null);
 
     // Carrega todas as revisões salvas na nuvem
     await loadCloudOverrides();
