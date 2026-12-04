@@ -6,73 +6,7 @@
 <title>Acervo Neomedieval — Base de Fontes Digitais · Redes Sociais</title>
 <style>
   :root {
-    --ng-dark: #1c2430;# Planejamento: Acesso para o Laboratório e Novo Nome do Projeto
-
-Este documento reúne caminhos possíveis para disponibilizar a base online para o seu grupo de pesquisa — mantendo a liberdade de continuar classificando as publicações — e sugestões para substituir o nome "NeoMed".
-
----
-
-## Parte 1: Como deixar online para o laboratório e continuar editando?
-
-Hoje o projeto é um arquivo HTML único e autônomo. Isso é ótimo porque você tem **três níveis possíveis** de publicação gratuita, dependendo do quanto o grupo vai apenas *consultar* ou também *editar*:
-
-### Opção 1: GitHub Pages + Atualização por arquivo (Mais simples)
-* **Como funciona:** Você sobe o arquivo HTML em um repositório gratuito no **GitHub Pages** (ou **Netlify**). O laboratório recebe um link fixo (ex.: `seulab.github.io/observatorio`).
-* **Como você edita:** Você faz suas classificações manuais no computador, exporta/atualiza o arquivo e sobe a nova versão no GitHub. Em menos de 1 minuto, o link do laboratório já mostra os dados atualizados.
-* **Prós:** Zero configuração de servidor, 100% gratuito, ótimo se **só você** (ou poucas pessoas) faz a curadoria.
-* **Contras:** Não salva automaticamente na nuvem enquanto você clica na interface web; exige subir o arquivo atualizado de tempos em tempos.
-
-### Opção 2: Interface Web + Google Planilhas como banco de dados (O melhor custo-benefício para laboratórios)
-* **Como funciona:** A base das 1.753 publicações fica em uma **Planilha do Google (Google Sheets)** compartilhada apenas com o seu laboratório. O site (hospedado no GitHub Pages) lê essa planilha automaticamente toda vez que alguém abre o link.
-* **Como você edita:** Você (e os bolsistas/colegas autorizados) abrem a planilha do Google, alteram a categoria ou o status de revisão direto lá, e **o site já reflete a mudança na hora** (basta recarregar a página).
-* **Prós:**
-  * Colaboração simultânea nativa (várias pessoas classificando ao mesmo tempo sem sobrescrever o trabalho do outro);
-  * Histórico automático de quem mudou o quê;
-  * Controle de permissão fácil (só o e-mail da equipe edita; o resto do mundo só visualiza).
-* **Contras:** A edição acontece na planilha, não dentro dos botões do site (embora dê para configurar escrita também via Google Apps Script).
-
-### Opção 3: Banco de dados real na nuvem (Supabase ou Firebase)
-* **Como funciona:** O site continua hospedado gratuitamente, mas conectado a um banco de dados gratuito (como o **Supabase**).
-* **Como você edita:** Você faz login com e-mail e senha **direto na interface do seu site**, clica na publicação, muda a categoria no Inspector e ela salva no banco de dados online em tempo real para todo o laboratório ver.
-* **Prós:** Experiência completa de sistema web (estilo *nodegoat* próprio), com controle de usuários (visitantes só leem; equipe logada edita).
-* **Contras:** Dá um pouco mais de trabalho inicial para configurar as chaves e permissões (mas fazemos juntos quando você quiser).
-
-> **Resumo para decidir depois:**
-> * Só você edita e o lab consulta? → **Opção 1**.
-> * Várias pessoas do lab vão ajudar a classificar? → **Opção 2** (Google Sheets) ou **Opção 3** (Supabase com login).
-
----
-
-## Parte 2: Ideias de nomes (sem cara de clínica médica)
-
-O "Med" de *NeoMed* acaba puxando muito para *Medicina / Unimed / MedPrev*. Abaixo estão algumas direções que conversam melhor com **História, Estudos Medievais e Humanidades Digitais**:
-
-### 1. Nomes inspirados no vocabulário medieval / historiográfico (curtos e elegantes)
-* **NeoAevum** *(de *medium aevum*, Idade Média — elegante, acadêmico e sem ambiguidade)*
-* **Aevum Digital** *(ou apenas **Aevum**)*
-* **Scriptorium** *(remete ao lugar onde textos eram copiados, catalogados e comentados — ex.: **Scriptorium Digital** ou **NeoScriptorium**)*
-* **Medievália** *(sonoridade brasileira, forte e imediatamente ligada ao tema)*
-* **Chronica** *(ex.: **Chronica Digital** — ótimo pela dimensão cronológica do seu corpus)*
-* **Glosa** *(na Idade Média, glosas eram anotações e comentários à margem — conversa muito com a ideia de classificar e anotar posts)*
-
-### 2. Nomes descritivos com cara de projeto/observatório acadêmico
-* **Observatório do Neomedievalismo** *(clássico, institucional e fácil de citar em artigos e relatórios de pesquisa)*
-* **Atlas do Neomedievalismo** *(excelente se o foco visual for mapas de redes, co-ocorrências e fluxos)*
-* **Acervo NeoMedieval** *(direto ao ponto, valoriza o caráter de repositório de fontes)*
-* **Base NeoMedieval** *(simples e funcional)*
-
-### 3. Nomes que cruzam o medieval com cultura digital / redes
-* **EcoMedieval** *(brinca com "ecos" do medieval nas redes e faz uma piscadela discreta para **Umberto Eco**, referência clássica no neomedievalismo)*
-* **RedeMedieval** *(conecta diretamente "redes sociais" e "análise de redes")*
-* **Fórum Medieval** *(ideia de espaço público de debate)*
-
----
-
-## Próximo passo (quando você estiver pronta)
-
-Não precisa decidir nada hoje. Quando escolher o nome definitivo e o formato de acesso para o laboratório, dá para:
-1. Renomear o cabeçalho, os IDs (se quiser) e o título da aba em segundos;
-2. Conectar a base ao Google Sheets ou ao Supabase para o seu grupo começar a usar online.
+    --ng-dark: #1c2430;
     --ng-darker: #141a23;
     --ng-slate: #2c3849;
     --ng-accent: #b45309;
@@ -1187,6 +1121,30 @@ let pubUiLimit = 24;
 
 function fmtNum(n) { return (n || 0).toLocaleString('pt-BR'); }
 function escHtml(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// Public visitors do not see records marked for discard.
+// Curators remain able to inspect and restore them.
+function isCuratorMode() {
+  return document.body.classList.contains('an-curator-mode');
+}
+function getVisiblePubs() {
+  return isCuratorMode() ? PUBS : PUBS.filter(p => p.st !== 'Descartar');
+}
+function refreshVisibleCorpusUI() {
+  const visible = getVisiblePubs();
+  const countEl = document.getElementById('cnt-pubs');
+  const headerEl = document.getElementById('headerCount');
+  if (countEl) countEl.textContent = fmtNum(visible.length);
+  if (headerEl) headerEl.textContent = `${fmtNum(visible.length)} Publicações`;
+  try { applyFilters(); } catch (e) {}
+  const activeView = document.querySelector('.view.active');
+  if (activeView && activeView.id === 'view-analysis') {
+    try { renderAnalysis(); } catch (e) {}
+  }
+  if (activeView && activeView.id === 'view-public') {
+    try { renderPublicUI(); } catch (e) {}
+  }
+}
 function showToast(msg) {
   const t = document.getElementById('toast');
   t.textContent = msg;
@@ -1196,7 +1154,7 @@ function showToast(msg) {
 }
 
 function init() {
-  document.getElementById('cnt-pubs').textContent = fmtNum(PUBS.length);
+  document.getElementById('cnt-pubs').textContent = fmtNum(getVisiblePubs().length);
   document.getElementById('cnt-auts').textContent = fmtNum(AUTS.length);
   document.getElementById('cnt-cats').textContent = fmtNum(CATS.length);
   document.getElementById('cnt-tags').textContent = fmtNum(TAGS.length);
@@ -1266,7 +1224,7 @@ function applyFilters() {
     const st = document.getElementById('f-status').value;
     const sort = document.getElementById('sort-select').value;
 
-    filteredRows = PUBS.filter(p => {
+    filteredRows = getVisiblePubs().filter(p => {
       if (plat && p.plat !== plat) return false;
       if (cat && p.cat !== cat) return false;
       if (lang && p.lang !== lang) return false;
@@ -1291,7 +1249,7 @@ function applyFilters() {
   } else if (activeType === 'cats') {
     // Recompute live counts
     const counts = {};
-    PUBS.forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
+    getVisiblePubs().forEach(p => counts[p.cat] = (counts[p.cat] || 0) + 1);
     filteredRows = CATS.map(c => ({ ...c, qtd: counts[c.nome] || 0 })).filter(c => !q || (c.nome + ' ' + c.def + ' ' + c.termos).toLowerCase().includes(q));
   } else if (activeType === 'tags') {
     filteredRows = TAGS.filter(t => !q || (t.tag + ' ' + t.plats + ' ' + t.cat).toLowerCase().includes(q));
@@ -1370,7 +1328,7 @@ function renderTable() {
 
 function inspectPub(id) {
   const p = PUBS.find(x => x.id === id);
-  if (!p) return;
+  if (!p || (p.st === 'Descartar' && !isCuratorMode())) return;
   selectedId = id;
   renderTable();
 
@@ -1511,10 +1469,11 @@ function filterByYear(yr) {
 
 // --- ANALYSIS VIEW ---
 function renderAnalysis() {
-  const total = PUBS.length;
-  const rev = PUBS.filter(p => p.st === 'Revisado Manualmente').length;
-  const pend = PUBS.filter(p => p.st === 'Pendente Revisão').length;
-  const totLikes = PUBS.reduce((s, p) => s + p.curt, 0);
+  const analysisPubs = getVisiblePubs();
+  const total = analysisPubs.length;
+  const rev = analysisPubs.filter(p => p.st === 'Revisado Manualmente').length;
+  const pend = analysisPubs.filter(p => p.st === 'Pendente Revisão').length;
+  const totLikes = analysisPubs.reduce((s, p) => s + p.curt, 0);
 
   document.getElementById('analysis-kpis').innerHTML = `
     <div class="kpi-card"><div class="k-lbl">Fontes Primárias</div><div class="k-num">${fmtNum(total)}</div><div class="k-sub">4 redes sociais unificadas</div></div>
@@ -1525,7 +1484,7 @@ function renderAnalysis() {
 
   // Timeline Chart (SVG)
   const yrCounts = {};
-  PUBS.forEach(p => { if (p.ano) yrCounts[p.ano] = (yrCounts[p.ano] || 0) + 1; });
+  analysisPubs.forEach(p => { if (p.ano) yrCounts[p.ano] = (yrCounts[p.ano] || 0) + 1; });
   const years = Object.keys(yrCounts).map(Number).sort((a,b) => a - b);
   const maxVal = Math.max(...years.map(y => yrCounts[y]), 1);
   const svgW = Math.max(720, years.length * 46);
@@ -1556,7 +1515,7 @@ function renderAnalysis() {
   CATS.forEach(c => {
     let rowTot = 0;
     const cells = plats.map(pl => {
-      const cnt = PUBS.filter(p => p.plat === pl && p.cat === c.nome).length;
+      const cnt = analysisPubs.filter(p => p.plat === pl && p.cat === c.nome).length;
       rowTot += cnt;
       const alpha = Math.min(0.85, cnt / 220);
       const bg = cnt > 0 ? `rgba(180, 83, 9, ${Math.max(0.08, alpha)})` : '#fff';
@@ -1575,7 +1534,7 @@ function renderAnalysis() {
   let edges = '';
   pNodes.forEach(pn => {
     cNodes.forEach(cn => {
-      const cnt = PUBS.filter(p => p.plat === pn.id && p.cat === cn.id).length;
+      const cnt = analysisPubs.filter(p => p.plat === pn.id && p.cat === cn.id).length;
       if (cnt > 0) {
         const sw = Math.max(1, Math.min(9, cnt / 35));
         edges += `<line x1="${pn.x}" y1="${pn.y}" x2="${cn.x}" y2="${cn.y}" stroke="${pn.col}" stroke-opacity="0.32" stroke-width="${sw}" style="cursor:pointer" onclick="filterByMatrix('${pn.id}','${escHtml(cn.id).replace(/'/g,"\\'")}')"><title>${pn.id} → ${cn.id}: ${cnt} posts</title></line>`;
@@ -1593,8 +1552,7 @@ function renderPublicUI() {
   const pl = document.getElementById('pub-plat').value;
   const ct = document.getElementById('pub-cat').value;
 
-  const res = PUBS.filter(p => {
-    if (p.st === 'Descartar') return false;
+  const res = getVisiblePubs().filter(p => {
     if (pl && p.plat !== pl) return false;
     if (ct && p.cat !== ct) return false;
     if (q && !(p.txt + ' ' + p.aut_n + ' ' + p.tags + ' ' + p.cat).toLowerCase().includes(q)) return false;
@@ -1635,7 +1593,7 @@ function loadMorePublic() {
 }
 
 function copyCitation(id) {
-  const p = PUBS.find(x => x.id === id);
+  const p = getVisiblePubs().find(x => x.id === id);
   if (!p) return;
   const snippet = p.txt.replace(/\s+/g, ' ').slice(0, 70) + (p.txt.length > 70 ? '...' : '');
   const abnt = `${p.aut_n.toUpperCase()} (${p.aut_h}). "${snippet}". ${p.plat}, ${p.data || 's.d.'}. Disponível em: <${p.url}>. Base de Dados do Neomedievalismo (ID: ${p.id}).`;
@@ -1662,7 +1620,7 @@ function resetLocalEdits() {
 }
 
 function exportCSV(onlyFiltered) {
-  const rows = (onlyFiltered && activeType === 'pubs') ? filteredRows : PUBS;
+  const rows = (onlyFiltered && activeType === 'pubs') ? filteredRows : getVisiblePubs();
   const headers = ['id_mestre','plataforma','id_original','data_referencia','data_hora_utc','ano','autor_id','autor_handle','autor_nome','texto','hashtags','idioma_estimado','categoria_id','categoria_principal','categorias_secundarias','curtidas','comentarios','compartilhamentos','visualizacoes','url_publicacao','status_revisao','notas_pesquisa'];
   const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
   const lines = [headers.join(',')];
@@ -2180,7 +2138,8 @@ init();
   let cloudOverrides = new Map();
 
   function getPubsArray() {
-    try { if (typeof INITIAL_PUBS !== 'undefined' && Array.isArray(INITIAL_PUBS)) return INITIAL_PUBS; } catch (e) {}
+    // PUBS is the editable working copy used by every view in this interface.
+    try { if (typeof PUBS !== 'undefined' && Array.isArray(PUBS)) return PUBS; } catch (e) {}
     if (typeof INITIAL_PUBS !== 'undefined' && Array.isArray(INITIAL_PUBS)) return INITIAL_PUBS;
     if (typeof pubs !== 'undefined' && Array.isArray(pubs)) return pubs;
     if (typeof allPubs !== 'undefined' && Array.isArray(allPubs)) return allPubs;
@@ -2202,7 +2161,7 @@ init();
 
   function applyOverridesToMemory() {
     const list = getPubsArray();
-    if (!list.length || cloudOverrides.size === 0) return;
+    if (!list.length) return;
     let applied = 0;
 
     list.forEach(p => {
@@ -2219,6 +2178,8 @@ init();
         if (catName && 'categoria' in p) p.categoria = catName;
       }
       if (ov.status) {
+        // Neste acervo, o campo de status da publicação chama-se "st".
+        p.st = ov.status;
         if ('status' in p) p.status = ov.status;
         if ('status_revisao' in p) p.status_revisao = ov.status;
       }
@@ -2236,12 +2197,8 @@ init();
       });
     }
 
-    // Re-renderiza a interface do Acervo
-    try { if (typeof applyFilters === 'function') applyFilters(); } catch (e) {}
-    try { if (typeof renderTable === 'function') renderTable(); } catch (e) {}
-    try { if (typeof updateStats === 'function') updateStats(); } catch (e) {}
-    try { if (typeof updateCounters === 'function') updateCounters(); } catch (e) {}
-
+    // Atualiza todas as visualizações com o status sincronizado.
+    try { if (typeof refreshVisibleCorpusUI === 'function') refreshVisibleCorpusUI(); } catch (e) {}
     updateSyncPill(applied);
   }
 
@@ -2311,6 +2268,7 @@ init();
       }
     }
     enforceInspectorMode();
+    try { if (typeof refreshVisibleCorpusUI === 'function') refreshVisibleCorpusUI(); } catch (e) {}
   }
 
   function injectHeaderAndModal() {
@@ -2494,7 +2452,7 @@ init();
         const pub = findPubById(pubId);
         if (!pub) return;
         const catId = pub.cat_id || pub.catId || pub.categoria_id || 'CAT-07';
-        const status = pub.status || pub.status_revisao || 'Revisado Manualmente';
+        const status = pub.st || pub.status || pub.status_revisao || 'Revisado Manualmente';
         saveOverrideToCloud(pubId, catId, status);
       }, 80);
     }, true);
@@ -2517,7 +2475,7 @@ init();
         const pub = findPubById(pubId);
         if (!pub) return;
         const catId = pub.cat_id || pub.catId || pub.categoria_id || 'CAT-07';
-        const status = pub.status || pub.status_revisao || 'Revisado Manualmente';
+        const status = pub.st || pub.status || pub.status_revisao || 'Revisado Manualmente';
         saveOverrideToCloud(pubId, catId, status);
       }, 80);
     }, true);
