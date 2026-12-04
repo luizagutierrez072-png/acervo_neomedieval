@@ -6,7 +6,73 @@
 <title>Acervo Neomedieval — Base de Fontes Digitais · Redes Sociais</title>
 <style>
   :root {
-    --ng-dark: #1c2430;
+    --ng-dark: #1c2430;# Planejamento: Acesso para o Laboratório e Novo Nome do Projeto
+
+Este documento reúne caminhos possíveis para disponibilizar a base online para o seu grupo de pesquisa — mantendo a liberdade de continuar classificando as publicações — e sugestões para substituir o nome "NeoMed".
+
+---
+
+## Parte 1: Como deixar online para o laboratório e continuar editando?
+
+Hoje o projeto é um arquivo HTML único e autônomo. Isso é ótimo porque você tem **três níveis possíveis** de publicação gratuita, dependendo do quanto o grupo vai apenas *consultar* ou também *editar*:
+
+### Opção 1: GitHub Pages + Atualização por arquivo (Mais simples)
+* **Como funciona:** Você sobe o arquivo HTML em um repositório gratuito no **GitHub Pages** (ou **Netlify**). O laboratório recebe um link fixo (ex.: `seulab.github.io/observatorio`).
+* **Como você edita:** Você faz suas classificações manuais no computador, exporta/atualiza o arquivo e sobe a nova versão no GitHub. Em menos de 1 minuto, o link do laboratório já mostra os dados atualizados.
+* **Prós:** Zero configuração de servidor, 100% gratuito, ótimo se **só você** (ou poucas pessoas) faz a curadoria.
+* **Contras:** Não salva automaticamente na nuvem enquanto você clica na interface web; exige subir o arquivo atualizado de tempos em tempos.
+
+### Opção 2: Interface Web + Google Planilhas como banco de dados (O melhor custo-benefício para laboratórios)
+* **Como funciona:** A base das 1.753 publicações fica em uma **Planilha do Google (Google Sheets)** compartilhada apenas com o seu laboratório. O site (hospedado no GitHub Pages) lê essa planilha automaticamente toda vez que alguém abre o link.
+* **Como você edita:** Você (e os bolsistas/colegas autorizados) abrem a planilha do Google, alteram a categoria ou o status de revisão direto lá, e **o site já reflete a mudança na hora** (basta recarregar a página).
+* **Prós:**
+  * Colaboração simultânea nativa (várias pessoas classificando ao mesmo tempo sem sobrescrever o trabalho do outro);
+  * Histórico automático de quem mudou o quê;
+  * Controle de permissão fácil (só o e-mail da equipe edita; o resto do mundo só visualiza).
+* **Contras:** A edição acontece na planilha, não dentro dos botões do site (embora dê para configurar escrita também via Google Apps Script).
+
+### Opção 3: Banco de dados real na nuvem (Supabase ou Firebase)
+* **Como funciona:** O site continua hospedado gratuitamente, mas conectado a um banco de dados gratuito (como o **Supabase**).
+* **Como você edita:** Você faz login com e-mail e senha **direto na interface do seu site**, clica na publicação, muda a categoria no Inspector e ela salva no banco de dados online em tempo real para todo o laboratório ver.
+* **Prós:** Experiência completa de sistema web (estilo *nodegoat* próprio), com controle de usuários (visitantes só leem; equipe logada edita).
+* **Contras:** Dá um pouco mais de trabalho inicial para configurar as chaves e permissões (mas fazemos juntos quando você quiser).
+
+> **Resumo para decidir depois:**
+> * Só você edita e o lab consulta? → **Opção 1**.
+> * Várias pessoas do lab vão ajudar a classificar? → **Opção 2** (Google Sheets) ou **Opção 3** (Supabase com login).
+
+---
+
+## Parte 2: Ideias de nomes (sem cara de clínica médica)
+
+O "Med" de *NeoMed* acaba puxando muito para *Medicina / Unimed / MedPrev*. Abaixo estão algumas direções que conversam melhor com **História, Estudos Medievais e Humanidades Digitais**:
+
+### 1. Nomes inspirados no vocabulário medieval / historiográfico (curtos e elegantes)
+* **NeoAevum** *(de *medium aevum*, Idade Média — elegante, acadêmico e sem ambiguidade)*
+* **Aevum Digital** *(ou apenas **Aevum**)*
+* **Scriptorium** *(remete ao lugar onde textos eram copiados, catalogados e comentados — ex.: **Scriptorium Digital** ou **NeoScriptorium**)*
+* **Medievália** *(sonoridade brasileira, forte e imediatamente ligada ao tema)*
+* **Chronica** *(ex.: **Chronica Digital** — ótimo pela dimensão cronológica do seu corpus)*
+* **Glosa** *(na Idade Média, glosas eram anotações e comentários à margem — conversa muito com a ideia de classificar e anotar posts)*
+
+### 2. Nomes descritivos com cara de projeto/observatório acadêmico
+* **Observatório do Neomedievalismo** *(clássico, institucional e fácil de citar em artigos e relatórios de pesquisa)*
+* **Atlas do Neomedievalismo** *(excelente se o foco visual for mapas de redes, co-ocorrências e fluxos)*
+* **Acervo NeoMedieval** *(direto ao ponto, valoriza o caráter de repositório de fontes)*
+* **Base NeoMedieval** *(simples e funcional)*
+
+### 3. Nomes que cruzam o medieval com cultura digital / redes
+* **EcoMedieval** *(brinca com "ecos" do medieval nas redes e faz uma piscadela discreta para **Umberto Eco**, referência clássica no neomedievalismo)*
+* **RedeMedieval** *(conecta diretamente "redes sociais" e "análise de redes")*
+* **Fórum Medieval** *(ideia de espaço público de debate)*
+
+---
+
+## Próximo passo (quando você estiver pronta)
+
+Não precisa decidir nada hoje. Quando escolher o nome definitivo e o formato de acesso para o laboratório, dá para:
+1. Renomear o cabeçalho, os IDs (se quiser) e o título da aba em segundos;
+2. Conectar a base ao Google Sheets ou ao Supabase para o seu grupo começar a usar online.
     --ng-darker: #141a23;
     --ng-slate: #2c3849;
     --ng-accent: #b45309;
